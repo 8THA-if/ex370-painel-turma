@@ -5,7 +5,7 @@ const router = express.Router();
 // ─── Tarefa B — Links úteis ───────────────────────────────────────────────────
 // Armazenamento EM MEMÓRIA (não use banco de dados neste trabalho).
 const links = [];
-let proximoId = 1;
+let proximoId = links.length;
 
 // GET /links — lista todos os links.
 router.get("/", (req, res) => {
