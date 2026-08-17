@@ -15,7 +15,7 @@ app.get("/health", (req, res) => {
 // O roteamento já está pronto; cada pessoa implementa o SEU arquivo em src/rotas/.
 app.use("/avisos", require("./rotas/avisos")); // Tarefa A
 app.use("/links", require("./rotas/links")); // Tarefa B
-app.use("/enquete", require("./rotas/enquete")); // Tarefa C
+app.use("/enquetes", require("./rotas/enquete")); // Tarefa C
 
 app.listen(PORT, () => {
   console.log(`Painel da Turma rodando em http://localhost:${PORT}`);
