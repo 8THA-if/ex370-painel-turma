@@ -3,24 +3,33 @@ const express = require("express");
 const router = express.Router();
 
 // ─── Tarefa B — Links úteis ───────────────────────────────────────────────────
-// Armazenamento EM MEMÓRIA (não use banco de dados neste trabalho).
-const links = [];
-let proximoId = links.length;
+const links = [{
+  "link": "https://www.atacadao.com.br/",
+  "nome_do_link":"link do atacadão"
+},{
+  "link": "https://www.atacadao.com.br/2",
+  "nome_do_link":"link do atacadão2"
+}];
+let proximoId = 2;
 
-// GET /links — lista todos os links.
+
 router.get("/", (req, res) => {
-  // TODO (Tarefa B): responda com status 200 e o array `links`.
-  res.status(501).json({ erro: "não implementado" });
+
+
+
+  res.status(200).json({links});
 });
 
-// POST /links — cria um link { titulo, url }.
-router.post("/", (req, res) => {
-  // TODO (Tarefa B):
-  //  1. Leia titulo e url de req.body.
-  //  2. Se faltar titulo OU url, responda 400.
-  //  3. Crie { id: proximoId++, titulo, url }, adicione em `links`
-  //     e responda 201 com o link criado.
-  res.status(501).json({ erro: "não implementado" });
+router.post("/links", (req, res) => {
+
+  const dados= req.body
+  
+  if(dados.link === "" || dados.nome_do_link === ""  ){res.status(400).json({erro:"faltou o link ou o seu nome"})}
+  else{
+  links[proximoId] = req.body
+  proximoId++}
+
+  res.status(201).json({ erro: "links criados" });
 });
 
 module.exports = router;
